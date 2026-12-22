@@ -32,7 +32,7 @@
 
 本目录是一份独立本地 bundle，无需构建、无第三方 npm 依赖。先为目标 profile 安装并启用 `dsh-free-model`，再打开 **插件（Plugins）→ 添加插件（Add plugin）**，安装以下任一来源：
 
-- **v1.0.0 GitHub Release 直链**：`https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.0/dsh-model-selection-balances-1.0.0.tgz`。
+- **v1.0.1 GitHub Release 直链**：`https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.1/dsh-model-selection-balances-1.0.0.tgz`。
 - **本地目录**：克隆 [dsh-plugins](https://github.com/bluebighead/dsh-plugins)，选择本目录 `packages/dsh-model-selection-balances`；或下载并解压同名 `.tgz`，选择其中的 `package` 目录。
 
 本项目未发布到 npm，请使用 GitHub Release 或源码目录。要求 DSH `0.3.0-rc.4`（`engines.dsh: ^0.3.0-rc.4`）；其他版本未验证。

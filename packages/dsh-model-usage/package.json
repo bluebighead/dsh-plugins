@@ -1,6 +1,6 @@
 {
   "name": "dsh-model-usage",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Sidebar token-usage panel for models connected through dsh-free-model.",
   "repository": {

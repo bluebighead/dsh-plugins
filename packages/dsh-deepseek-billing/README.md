@@ -50,7 +50,7 @@
 
 本项目未发布到 npm，可使用：
 
-1. **GitHub Release 直链（v1.0.0 资产）**：打开 **插件（Plugins）→ 添加插件（Add plugin）**，输入 `https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.0/dsh-deepseek-billing-0.2.0.tgz`。
+1. **GitHub Release 直链（v1.0.1 资产）**：打开 **插件（Plugins）→ 添加插件（Add plugin）**，输入 `https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.1/dsh-deepseek-billing-0.2.0.tgz`。
 2. **本地目录**：克隆 [dsh-plugins](https://github.com/bluebighead/dsh-plugins)，填入 `packages/dsh-deepseek-billing` 的绝对路径；或下载并解压 `.tgz`，选择其中的 `package` 目录。无需构建、无第三方 npm 依赖。
 3. 确保「DeepSeek 余额与单会话费用」条目已启用，回到会话即可查看读数。
 

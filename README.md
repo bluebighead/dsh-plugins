@@ -1,10 +1,10 @@
 # DeepSeek Harness 插件集
 
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的自用小插件，由 [bluebighead](https://github.com/bluebighead) 制作。当前版本 1.0.0，共三个可独立安装的 bundle，采用 MIT 许可。
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的自用小插件，由 [bluebighead](https://github.com/bluebighead) 制作。当前版本 1.0.1，共三个可独立安装的 bundle，采用 MIT 许可。
 
 | 插件 | 版本 | 作用 | 额外依赖 |
 | --- | --- | --- | --- |
-| [模型用量](./packages/dsh-model-usage) | 1.0.0 | 在左侧边栏打开用量面板：按北京时间统计 Token、请求数、缓存、速度与延迟，查看趋势图、模型/渠道/账号分布及最近请求。 | [`dsh-free-model`](https://www.npmjs.com/package/dsh-free-model) 3.x |
+| [模型用量](./packages/dsh-model-usage) | 1.0.1 | 在左侧边栏打开用量面板：按北京时间统计 Token、请求数、缓存、速度与延迟，查看趋势图、模型/渠道/账号分布及最近请求。 | [`dsh-free-model`](https://www.npmjs.com/package/dsh-free-model) 3.x |
 | [模型选择渠道与积分](./packages/dsh-model-selection-balances) | 1.0.0 | 在模型选择菜单与输入框工具栏显示渠道名称、剩余积分/额度及分组装饰；只读，不改模型选择。 | [`dsh-free-model`](https://www.npmjs.com/package/dsh-free-model) |
 | [DeepSeek 余额与费用估算](./packages/dsh-deepseek-billing) | 0.2.0 | 在输入框下方显示已登录 DeepSeek 账户的充值余额和当前会话的费用估算；在已完成的助手回复末尾显示本轮估算。第三方渠道在可读取倍率时显示积分估算，读不到时退回 Token 数。 | 官方账户计费不依赖其他插件；第三方回复积分估算需要 [`dsh-free-model`](https://www.npmjs.com/package/dsh-free-model) 提供渠道目录 |
 
@@ -23,13 +23,13 @@
 
 打开 **插件（Plugins）→ 添加插件（Add plugin）**，在“包名或地址”中填入下表中的 `.tgz` 直链，确认安装并确保对应条目已启用。直链不需要下载压缩包再手动解压：
 
-| 插件包 | v1.0.0 安装地址 |
+| 插件包 | v1.0.1 安装地址 |
 | --- | --- |
-| 模型用量 | `https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.0/dsh-model-usage-1.0.0.tgz` |
-| 渠道与积分 | `https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.0/dsh-model-selection-balances-1.0.0.tgz` |
-| 余额与费用估算 | `https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.0/dsh-deepseek-billing-0.2.0.tgz` |
+| 模型用量 | `https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.1/dsh-model-usage-1.0.1.tgz` |
+| 渠道与积分 | `https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.1/dsh-model-selection-balances-1.0.0.tgz` |
+| 余额与费用估算 | `https://github.com/bluebighead/dsh-plugins/releases/download/v1.0.1/dsh-deepseek-billing-0.2.0.tgz` |
 
-也可以在 [v1.0.0 发行页](https://github.com/bluebighead/dsh-plugins/releases/tag/v1.0.0) 下载三个 `.tgz` 与 `SHA256SUMS.txt`。解压 `.tgz` 后把其中的 `package` 目录放在任意本地位置，再在“添加插件”中选择该目录即可从本地安装。GitHub 直链或本地安装不经过 DSH 的 npm 安装源；若网络无法访问 GitHub，请使用已解压的本地目录。
+也可以在 [v1.0.1 发行页](https://github.com/bluebighead/dsh-plugins/releases/tag/v1.0.1) 下载三个 `.tgz` 与 `SHA256SUMS.txt`。解压 `.tgz` 后把其中的 `package` 目录放在任意本地位置，再在“添加插件”中选择该目录即可从本地安装。GitHub 直链或本地安装不经过 DSH 的 npm 安装源；若网络无法访问 GitHub，请使用已解压的本地目录。
 
 两个依赖 `dsh-free-model` 的插件请先安装并启用该渠道包，再安装本仓库的对应插件。余额与费用估算插件的官方 DeepSeek 计费部分可单独使用；只有需要第三方渠道积分估算时才依赖渠道包的 `model.list`。
 
@@ -94,7 +94,7 @@ dsh-plugins/
 └─ LICENSE
 ```
 
-每个插件目录都是一份独立 npm bundle：`package.json` 声明 `dsh.bundle.patch`、`dsh.client`、`exports`、`files`、`engines.dsh` 与 `repository`。`private: true` 用来防止误发布到 npm；GitHub Release 的 `.tgz` 是使用 npm 打包格式的本地 bundle 归档，不是 npm registry 发布。
+v1.0.1 修订了模型用量插件的时区回归测试并重新打包该包（1.0.1），同时更新各插件 README 的发行链接；其余两包内容与 v1.0.0 一致，版本仍分别为 1.0.0 与 0.2.0。每个插件目录都是一份独立 npm bundle：`package.json` 声明 `dsh.bundle.patch`、`dsh.client`、`exports`、`files`、`engines.dsh` 与 `repository`。`private: true` 用来防止误发布到 npm；GitHub Release 的 `.tgz` 是使用 npm 打包格式的本地 bundle 归档，不是 npm registry 发布。
 
 ## 开发、验证与打包
 
@@ -113,7 +113,7 @@ git status --short   # dist/ 已被忽略
 - 渠道与积分 8 项：中英字典、供应商名、积分单位与格式化、纯主题变量样式、RPC 缓存与失败回退、选择状态订阅、注册与释放。
 - 余额与费用估算 16 项：峰谷边界与节假日、价目公式与未知路由、同轮重试/重复样本替换、部分用量与未计价标记、投影视图、客户端回复匹配与部分费用提示。客户端测试的 React 替身补齐了 `useState/useRef/useCallback/Fragment`，与新增 Hook 及 `Fragment` 用法一致。
 
-**验证边界**：本次发布重新运行了上述 46 项离线测试并校验了三个归档；实机安装、主题、窄屏、语言切换与第三方扣费口径不等同于离线测试。各包的 README 分别列出作者此前实机观察过的范围和明确未验证的场景；本次文档没有把离线测试冒充为桌面截图或实际账单验证。第三方渠道积分估算属于较新的路径，尤其需要用自己的渠道与账单核对。
+**验证边界**：本次发布在 UTC 与北京时间（`Asia/Shanghai`）下分别重新运行上述 46 项离线测试，并校验三个已下载归档的 SHA-256 与包入口加载。用量插件的时间格式化回归测试已改为按运行时区的实际本地读数断言，不再把本机北京时间写死为跨时区预期。实机安装、主题、窄屏、语言切换与第三方扣费口径不等同于离线测试。各包的 README 分别列出作者此前实机观察过的范围和明确未验证的场景；本次文档没有把离线测试冒充为桌面截图或实际账单验证。第三方渠道积分估算属于较新的路径，尤其需要用自己的渠道与账单核对。
 
 ## 许可
 

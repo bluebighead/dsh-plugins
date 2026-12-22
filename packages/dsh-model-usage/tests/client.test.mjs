@@ -161,7 +161,13 @@ test('formatters handle real values, empty samples and invalid input', () => {
   assert.equal(t.fmtDuration(0, 'en-US'), '—')
   assert.equal(t.fmtTps(318.47, 'en-US'), '318.5 tok/s')
   assert.equal(t.fmtTps(null, 'en-US'), '—')
-  assert.equal(t.fmtClock(Date.parse('2026-12-22T06:07:09.000Z')), '14:07:09')
+  // fmtClock uses the runtime's own calendar/time zone; CI and desktop can
+  // differ, so compare against this environment's local wall clock.
+  const instant = Date.parse('2026-12-22T06:07:09.000Z')
+  const local = new Date(instant)
+  const pad = n => String(n).padStart(2, '0')
+  assert.equal(t.fmtClock(instant), `${pad(local.getHours())}:${pad(local.getMinutes())}:${pad(local.getSeconds())}`)
+  assert.equal(t.fmtClock(Number.NaN), '—')
   assert.equal(t.providerLabel('workbuddy', 'zh'), 'WorkBuddy 国际版')
   assert.equal(t.providerLabel('workbuddy', 'en'), 'WorkBuddy (Global)')
   assert.equal(t.providerLabel('some-new-provider', 'zh'), 'some-new-provider')

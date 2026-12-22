@@ -6,7 +6,20 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const packagesDir = path.join(root, 'packages')
+const dist = path.join(root, 'dist')
 const names = readdirSync(packagesDir).sort()
+const projectVersion = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).version
+assert.match(projectVersion, /^\d+\.\d+\.\d+$/)
+const readmes = [path.join(root, 'README.md'), ...names.map(name => path.join(packagesDir, name, 'README.md'))]
+for (const readme of readmes) {
+  for (const match of readFileSync(readme, 'utf8').matchAll(/releases\/download\/(v\d+\.\d+\.\d+)\/(dsh-[a-z-]+-\d+\.\d+\.\d+\.tgz)/g)) {
+    assert.equal(match[1], `v${projectVersion}`, `${path.relative(root, readme)} links to the current release`)
+    if (existsSync(dist)) {
+      const asset = path.join(dist, match[2])
+      assert.ok(existsSync(asset), `README link names a built asset: ${match[2]}`)
+    }
+  }
+}
 const expand = (dir, entry) => {
   const pattern = entry.replace(/^\.\//, '')
   if (!pattern.includes('*')) return [pattern]
@@ -59,7 +72,6 @@ for (const folder of names) {
   assert.equal(/<script|<style|<image|<foreignObject|\son\w+=|<text/i.test(svg), false)
 }
 
-const dist = path.join(root, 'dist')
 if (existsSync(dist)) {
   const sums = readFileSync(path.join(dist, 'SHA256SUMS.txt'), 'utf8').trim().split(/\r?\n/)
   assert.equal(sums.length, names.length)

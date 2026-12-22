@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugins",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "DeepSeek Harness plugins by bluebighead: model usage, provider credits, and DeepSeek balance and cost estimates.",
   "type": "module",
