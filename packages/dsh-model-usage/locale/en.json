@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model usage",
+    "description": "Open model usage from the left sidebar for channels connected through dsh-free-model: tokens, requests, cache hit rate and average speed for today, the last 7 or 30 days, or all retained history, with a breakdown by model, provider and account plus recent requests from the current run. It only reads the local dsh-free-model token ledger; it reads no credentials, makes no model requests and does not estimate cost. Missing plugins or empty history are explained in place."
+  }
+}

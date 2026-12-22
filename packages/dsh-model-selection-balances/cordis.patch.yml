@@ -1,0 +1,5 @@
+# 模型选择渠道与积分：一个 Host 行提供只读 Client 增强；同包 Client 半自动挂载。
+- insert:
+    - id: model-selection-balances
+      name: dsh-model-selection-balances
+      config: {}

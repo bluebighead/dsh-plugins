@@ -1,0 +1,5 @@
+# DeepSeek 余额与单会话费用：插入一个 Host 插件行；
+# 它的 Client 半由同包的 dsh.client 清单自动加载。
+- insert:
+    - id: deepseek-billing
+      name: dsh-deepseek-billing

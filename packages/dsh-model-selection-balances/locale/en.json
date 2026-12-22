@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Provider & credits in model picker",
+    "description": "Show the connected provider name and remaining credits in the model picker and composer toolbar. Read-only, sourced from dsh-free-model local account channels. Requires dsh-free-model; no credit queries are shown for channels without balance support."
+  }
+}

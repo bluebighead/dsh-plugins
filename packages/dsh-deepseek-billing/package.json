@@ -1,0 +1,49 @@
+{
+  "name": "dsh-deepseek-billing",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Display the DeepSeek account recharge balance, per-session cost estimate, and a per-reply estimate of cost or third-party channel credits in DeepSeek Harness.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bluebighead/dsh-plugins.git",
+    "directory": "packages/dsh-deepseek-billing"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "projection.js",
+    "pricing.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "license": "MIT"
+}

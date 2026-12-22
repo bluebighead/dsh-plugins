@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek balance & session cost",
+    "description": "Shows the signed-in DeepSeek account's recharge balance, an estimated cost for the current session below the message composer, and an estimate at the end of each completed assistant reply for that turn. Official DeepSeek routes are estimated locally from reported token usage using published peak/off-peak rates; these are not an official invoice and exclude auxiliary calls, discounts and credits. For other routes, credits are estimated only when no official-priced call is in that turn, using the channel model's displayed multiplier × tokens ÷ 1,000,000. If no rate can be read, the reply shows token usage instead; credit estimates are not a channel bill."
+  }
+}

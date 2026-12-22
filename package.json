@@ -1,0 +1,16 @@
+{
+  "name": "dsh-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DeepSeek Harness plugins by bluebighead: model usage, provider credits, and DeepSeek balance and cost estimates.",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test-all.mjs",
+    "build": "node scripts/build-packages.mjs",
+    "check": "node scripts/check-packages.mjs"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "license": "MIT"
+}
